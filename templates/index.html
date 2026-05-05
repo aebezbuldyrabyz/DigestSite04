@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ближе всех — AI-дайджест нейросетей</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <span class="logo-icon">&#9889;</span>
+            <span class="logo-text">Ближе всех</span>
+        </div>
+        <p class="header-subtitle">Нейросети, доступные в РФ — бесплатно и без VPN</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="search-section">
+        <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Поиск нейросети..."
+            autocomplete="off"
+        >
+    </section>
+
+    <section class="filter-section">
+        <div class="filter-label">Фильтр:</div>
+        <div id="filter-tags" class="filter-tags"></div>
+    </section>
+
+    <section id="cards-container" class="cards-grid"></section>
+
+    <p id="no-results" class="no-results" style="display:none;">
+        Ничего не найдено. Попробуйте другой запрос.
+    </p>
+
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 Ближе всех. AI-дайджест нейросетей для России.</p>
+</footer>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <button class="modal-close" id="modal-close">&times;</button>
+        <img id="modal-image" class="modal-image" src="" alt="">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <div id="modal-tags" class="modal-tags"></div>
+        <p id="modal-description" class="modal-description"></p>
+        <p id="modal-full-text" class="modal-full-text"></p>
+        <a id="modal-link" class="modal-link" href="#" target="_blank" rel="noopener">
+            Открыть материал &#8594;
+        </a>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

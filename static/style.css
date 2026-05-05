@@ -1,0 +1,351 @@
+/* ---------- Сброс и базовые стили ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f2f3f5;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* ---------- Шапка ---------- */
+.header {
+    background: #005ff9;
+    color: #fff;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    font-size: 32px;
+}
+
+.header-subtitle {
+    margin-top: 8px;
+    font-size: 15px;
+    opacity: 0.85;
+}
+
+/* ---------- Контейнер ---------- */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+/* ---------- Поиск ---------- */
+.search-section {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 16px;
+    border: 2px solid #dde1e6;
+    border-radius: 12px;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: #005ff9;
+}
+
+/* ---------- Фильтр по тегам ---------- */
+.filter-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.filter-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #999;
+    padding-top: 6px;
+    white-space: nowrap;
+}
+
+.filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-btn {
+    padding: 6px 14px;
+    font-size: 13px;
+    border: 1px solid #dde1e6;
+    border-radius: 20px;
+    background: #fff;
+    cursor: pointer;
+    color: #333;
+    transition: all 0.2s;
+}
+
+.tag-btn:hover {
+    background: #e8ecf1;
+}
+
+.tag-btn.active {
+    background: #005ff9;
+    color: #fff;
+    border-color: #005ff9;
+}
+
+/* ---------- Сетка карточек ---------- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* ---------- Карточка ---------- */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-image-wrapper {
+    width: 100%;
+    height: 160px;
+    background: #e8ecf1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.card-body {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.card-description {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+    flex: 1;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.card-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    background: #e8ecf1;
+    border-radius: 12px;
+    color: #555;
+}
+
+.card-button {
+    display: inline-block;
+    padding: 10px 0;
+    text-align: center;
+    background: #005ff9;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+}
+
+.card-button:hover {
+    background: #004bd4;
+}
+
+/* ---------- Нет результатов ---------- */
+.no-results {
+    text-align: center;
+    color: #999;
+    font-size: 16px;
+    padding: 40px 0;
+}
+
+/* ---------- Подвал ---------- */
+.footer {
+    text-align: center;
+    padding: 24px 16px;
+    color: #999;
+    font-size: 13px;
+}
+
+/* ---------- Модальное окно ---------- */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 540px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px 24px 24px;
+    position: relative;
+    animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+.modal-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 16px;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 12px;
+}
+
+.modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.modal-description {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.modal-full-text {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.modal-link {
+    display: block;
+    text-align: center;
+    padding: 14px 24px;
+    background: #005ff9;
+    color: #fff;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.modal-link:hover {
+    background: #004bd4;
+}
+
+/* ---------- Адаптив для телефонов ---------- */
+@media (max-width: 600px) {
+    .logo {
+        font-size: 22px;
+    }
+
+    .header-subtitle {
+        font-size: 13px;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        padding: 24px 16px 16px;
+    }
+
+    .modal-title {
+        font-size: 20px;
+    }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="yaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FC3F1D"/>
+      <stop offset="100%" style="stop-color:#FF6B4A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#yaGrad)"/>
+  <text x="60" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="white">Яндекс</text>
+  <text x="60" y="76" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="white">GPT</text>
+</svg>
